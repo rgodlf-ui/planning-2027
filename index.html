@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planning 2027 · Équipe</title>
+<meta name="theme-color" content="#3b5bdb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planning 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" id="ati" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script>
+/* Icône de l'écran d'accueil iPhone : dessinée ici en PNG */
+(function(){try{
+  const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,"#3b5bdb");g.addColorStop(1,"#7048e8");
+  x.fillStyle=g;x.fillRect(0,0,180,180);
+  const rr=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill()};
+  rr(36,44,108,96,14,"#ffffff");rr(36,44,108,28,14,"#e2e8ff");x.fillStyle="#e2e8ff";x.fillRect(36,58,108,14);
+  rr(58,32,10,24,5,"#ffffff");rr(112,32,10,24,5,"#ffffff");
+  x.fillStyle="#3b5bdb";x.font="800 46px system-ui,-apple-system,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("2027",90,106);
+  document.getElementById("ati").href=c.toDataURL("image/png");
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#f3f5fa;--card:#ffffff;--tx:#161a23;--mut:#6a7487;--bd:#e3e7f0;--ac:#3b5bdb;--ac2:#7048e8;
+  --sh:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1117;--card:#171b24;--tx:#eef1f7;--mut:#97a1b5;--bd:#262c39;--ac:#8ea2ff;--ac2:#b197fc;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);padding:max(16px,env(safe-area-inset-top)) 16px 40px;max-width:640px;margin-inline:auto}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{border-radius:22px;padding:22px 20px 20px;color:#fff;background:linear-gradient(135deg,#3b5bdb 0%,#7048e8 100%);box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::before{content:"";position:absolute;right:30px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero svg{width:34px;height:34px;margin-bottom:10px;position:relative;z-index:1}
+.hero h1{margin:0;font-size:1.6rem;letter-spacing:-.02em;position:relative;z-index:1}
+.hero p{margin:4px 0 0;opacity:.85;font-size:.95rem;position:relative;z-index:1}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;border-radius:14px;background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.55);font-weight:600;position:relative;z-index:1;transition:background .2s}
+.pick:active{background:rgba(255,255,255,.28)}
+.pick input{display:none}
+.pick svg{width:20px;height:20px;margin:0}
+#msg{margin:10px 2px 0;color:var(--mut);font-size:.88rem;min-height:1.2em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:14px;box-shadow:var(--sh)}
+.card[hidden]{display:none}
+.lab{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700;margin-bottom:8px}
+select{width:100%;appearance:none;-webkit-appearance:none;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236a7487' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--tx);font:inherit;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--bd);background:var(--bg);font-size:.9rem;font-weight:600;color:var(--mut);transition:all .15s}
+.chip span i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ac))}
+.chip input:checked+span{background:color-mix(in srgb,var(--c,var(--ac)) 15%,transparent);border-color:var(--c,var(--ac));color:var(--tx)}
+.chip input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+#saved .row{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--bd)}
+#saved .row:first-of-type{border-top:0}
+#saved .row b{flex:1;font-size:1rem}
+#saved .row b small{color:var(--mut);font-weight:500;margin-left:6px}
+#saved button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 11px;font-size:.85rem;font-weight:600}
+#saved button.go{background:var(--ac);border-color:var(--ac);color:#fff}
+#saved button.del{color:#d6336c}
+@media (prefers-color-scheme:dark){#saved button.go{color:#0e1117}}
+.ics{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:1rem;box-shadow:var(--sh)}
+@media (prefers-color-scheme:dark){.ics{color:#0e1117}}
+.day{margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden;border-top:4px solid var(--c)}
+.dh{display:flex;align-items:center;gap:14px;padding:14px 14px 4px}
+.db{min-width:58px;text-align:center;padding:8px 6px;border-radius:14px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.db small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.db strong{display:block;font-size:1.7rem;line-height:1.1;letter-spacing:-.02em}
+.di{flex:1;min-width:0}
+.di h2{margin:0;font-size:1.05rem}
+.pill{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--tx);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.cp{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:600}
+.body{padding:6px 14px 14px}
+.grp{margin-top:12px;padding:10px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);border-left:4px solid var(--c)}
+.gl{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;letter-spacing:.03em;color:var(--tx)}
+.gl em{font-style:normal;color:var(--mut);font-weight:600}
+.ppl{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.p{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;background:var(--card);border:1px solid var(--bd);font-size:.93rem;font-weight:600}
+.p i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.68rem;font-weight:800;color:#fff;background:var(--c)}
+.none{padding:12px 2px 2px;color:var(--mut);font-size:.92rem}
+.empty{margin-top:14px;padding:22px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--bd);border-radius:18px}
+.seg{display:flex;gap:6px;margin-bottom:10px}.scp{flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:600}.scp.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.calrow{display:flex;flex-direction:column;gap:8px}.cal{padding:13px;border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--tx);font-weight:700;text-align:left}.hint{margin-top:10px;font-size:.82rem;color:var(--mut)}
+.cdc{margin-left:4px;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:#e64980;color:#fff}
+.me{margin-left:2px;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--c);color:#fff}
+.p.mine{border-color:var(--c);border-width:1.5px}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:13px;border-radius:14px;border:1.5px dashed var(--ac);color:var(--ac);font-weight:700;font-size:.95rem;text-align:center}
+.add[hidden]{display:none}.add input{display:none}
+.wk{display:flex;gap:8px;align-items:center;margin-top:12px}
+.wk select{flex:1}
+.nav{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1.2rem;font-weight:700}
+.ics2{margin-top:10px;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:none}
+@media (prefers-color-scheme:dark){.ics2{color:var(--tx)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/><circle cx="9" cy="14.5" r="1.6"/><circle cx="15" cy="14.5" r="1.6"/><path d="M6.5 18.2c.5-1.4 1.5-2 2.5-2s2 .6 2.5 2M12.5 18.2c.5-1.4 1.5-2 2.5-2s2 .6 2.5 2"/></svg>
+  <h1>Planning 2027 · Équipe</h1>
+  <p>Ta vacation et tes collègues, semaine par semaine.</p>
+  <label class="pick">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+    <span>Charger le planning (Excel)</span>
+    <input type="file" id="f" multiple accept=".xlsm,.xlsx,.xls,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+  </label>
+</header>
+<div id="msg">Choisis le fichier Excel du planning pour commencer. Tu peux ensuite ajouter le planning des chefs de chaîne (CDC).</div>
+<label class="add" id="addl" hidden><span>+ Ajouter le planning des chefs de chaîne (CDC)</span><input type="file" id="f2" multiple accept=".xlsm,.xlsx,.xls,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+<section class="card" id="saved" hidden></section>
+<section class="card" id="opts" hidden>
+  <span class="lab">Personne</span>
+  <select id="who" aria-label="Personne"></select>
+  <div class="wk">
+    <button class="nav" id="prev" aria-label="Semaine précédente">‹</button>
+    <select id="wk" aria-label="Semaine"></select>
+    <button class="nav" id="next" aria-label="Semaine suivante">›</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</section>
+<main id="out"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const PAL={"06":"#e8a317","11":"#12a5a0","13":"#8b5cf6","14":"#e64980","18":"#4c6ef5"};
+const col=r=>PAL[(r||"").slice(0,2)]||"#64748b";
+const NAMES={"06h00-18h00":"Matin","11h00-23h00":"Jour","13h00-01h00":"Soir","18h00-06h00":"Nuit"};
+const DOW=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const DOWS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+let plan=null,copies={},scope="year",rA=0,rB=0;
+let prefWho=(()=>{try{return localStorage.getItem("cv2-who")}catch(_){return null}})();
+function savePref(){
+  const p=plan&&plan.people[+$("who").value];if(!p)return;
+  prefWho=p.n;
+  try{localStorage.setItem("cv2-who",p.n)}catch(_){}
+}
+const nrm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(Boolean).sort();
+function sameP(a,b){
+  const x=nrm(a),y=nrm(b);if(!x.length||!y.length)return false;
+  if(x.join(" ")===y.join(" "))return true;
+  const [s,l]=x.length<=y.length?[x,y]:[y,x];
+  return s.length>=2&&s.every(w=>l.includes(w));
+}
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()}
+function disp(name){
+  const t=name.split(" "),sur=[],first=[];
+  for(const w of t){(first.length===0&&/^[A-ZÀ-ÖØ-Þ'’-]+$/.test(w)?sur:first).push(w)}
+  if(!first.length)return name;
+  return first.join(" ")+" "+sur.map(cap).join(" ");
+}
+function initials(n){const p=n.replace(/[^\p{L} .]/gu,"").split(/[ .]+/).filter(Boolean);return ((p[0]||"?")[0]+((p[1]||"")[0]||"")).toUpperCase()}
+function addDays(iso,n){const d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function fr(iso){const [y,m,d]=iso.split("-").map(Number);return {d,m:MOIS[m-1],y}}
+const vlabel=r=>NAMES[r]||(plan&&plan.labels[r])||"";
+
+/* ---------- lecture du fichier Excel ---------- */
+function parseBook(buf){
+  const wb=XLSX.read(buf,{type:"array"});
+  const ws=wb.Sheets[wb.SheetNames[0]];
+  const rng=XLSX.utils.decode_range(ws["!ref"]);
+  const get=(r,c)=>{const x=ws[XLSX.utils.encode_cell({r,c})];return x?x.v:undefined};
+  const iso=s=>new Date(Date.UTC(1899,11,30)+Math.round(s)*864e5).toISOString().slice(0,10);
+  const blocks=[];
+  for(let c=rng.s.c;c<=rng.e.c;c++){
+    if(String(get(4,c)||"").trim().toLowerCase()!=="lun.")continue;
+    const d0=get(5,c);if(typeof d0!=="number")continue;
+    const m=String(get(0,c)||"").match(/(\d+)\s*$/);
+    blocks.push({c,w:m?+m[1]:null,d:iso(d0)});
+  }
+  const ranges=[],labelCnt={};
+  const idxOf=r=>{let i=ranges.indexOf(r);if(i<0){ranges.push(r);i=ranges.length-1}return i};
+  const people=[];
+  for(let r=6;r<=rng.e.r;r++){
+    const raw=get(r,2);if(!raw)continue;
+    const name=String(raw).replace(/\s+/g," ").trim();if(!name)continue;
+    let s="",cs="";
+    for(const b of blocks)for(let k=0;k<7;k++){
+      const t=String(get(r,b.c+k)||"");
+      const m=t.match(/(\d{2}):(\d{2})-(\d{2}):(\d{2})/);
+      if(m&&(m[1]+m[2]+m[3]+m[4])!=="00000000"){
+        const rg=`${m[1]}h${m[2]}-${m[3]}h${m[4]}`;
+        const lab=t.split("\n").map(x=>x.trim()).filter(Boolean)[0]||"";
+        (labelCnt[rg]??={})[lab]=(labelCnt[rg][lab]||0)+1;
+        s+=String.fromCharCode(48+idxOf(rg));cs+=lab.toUpperCase()==="CDC"?"C":".";
+      }else{s+=".";cs+="."}
+    }
+    people.push({n:name,t:String(get(r,0)||""),s,c:cs});
+  }
+  const labels={};
+  for(const rg in labelCnt)labels[rg]=Object.entries(labelCnt[rg]).sort((a,b)=>b[1]-a[1])[0][0];
+  const w1=blocks.find(b=>b.w===1);
+  const year=(w1?w1.d:blocks[blocks.length-1].d).slice(0,4);
+  return {year,weeks:blocks.map(b=>({w:b.w,d:b.d})),ranges,labels,people};
+}
+
+/* ---------- calcul d'un jour ---------- */
+function shiftOf(p,wi,k){const ch=p.s[wi*7+k];return ch==="."||ch===undefined?null:plan.ranges[ch.charCodeAt(0)-48]}
+function dayInfo(who,wi,k){
+  const mine=shiftOf(who,wi,k);if(!mine)return null;
+  const same=$("same").checked;
+  const extra=new Set([...document.querySelectorAll(".ex:checked")].map(e=>e.value));
+  if(same)extra.add(mine);
+  const groups={};
+  for(const p of plan.people){
+    if(p===who)continue;
+    const s=shiftOf(p,wi,k);
+    if(s&&extra.has(s))(groups[s]??=[]).push({n:disp(p.n),c:!!(p.c&&p.c[wi*7+k]==="C")});
+  }
+  const keys=Object.keys(groups).sort();
+  const dg={};for(const x of keys)dg[x]=groups[x];
+  (dg[mine]??=[]).unshift({n:disp(who.n),c:!!(who.c&&who.c[wi*7+k]==="C"),me:true});
+  const dkeys=Object.keys(dg).sort();
+  const date=addDays(plan.weeks[wi].d,k);
+  const text=keys.length?keys.map(x=>x+" : "+groups[x].map(o=>o.n+(o.c?" (CDC)":"")).join(", ")).join("\n"):"Personne";
+  return {mine,groups,keys,dg,dkeys,date,text};
+}
+
+function render(){
+  const out=$("out");out.textContent="";copies={};
+  if(!plan)return;
+  const who=plan.people[+$("who").value];if(!who)return;
+  const wi=+$("wk").value,cards=[];
+  for(let k=0;k<7;k++){
+    const di=dayInfo(who,wi,k);if(!di)continue;
+    const f=fr(di.date);
+    copies[k]=`Équipe (${DOWS[k]} ${f.d} ${f.m})\n`+di.text;
+    const card=h("section","day");card.style.setProperty("--c",col(di.mine));
+    const head=h("div","dh");
+    const db=h("div","db");db.append(h("small","",DOWS[k]),h("strong","",String(f.d)));
+    const inf=h("div","di");
+    const vl=vlabel(di.mine);
+    inf.append(h("h2","",`${DOW[k]} ${f.d} ${f.m}`),h("span","pill",(vl?vl+" · ":"")+di.mine));
+    const cp=h("button","cp","Copier");cp.dataset.k=k;
+    head.append(db,inf,cp);
+    const body=h("div","body");
+    if(!di.keys.length)body.append(h("div","none","Personne d'autre sur ces vacations."));
+    for(const r of di.dkeys){
+      const g=h("div","grp");g.style.setProperty("--c",col(r));
+      const gl=h("div","gl"),n=di.dg[r].length;
+      gl.append(h("span","",(vlabel(r)?vlabel(r)+" · ":"")+r),h("em","",n+(n>1?" personnes":" personne")));
+      const pp=h("div","ppl");
+      for(const o of di.dg[r]){const p=h("span",o.me?"p mine":"p");p.append(h("i","",initials(o.n)),document.createTextNode(o.n));if(o.me)p.append(h("b","me","MOI"));if(o.c)p.append(h("b","cdc","CDC"));pp.append(p)}
+      g.append(gl,pp);body.append(g);
+    }
+    card.append(head,body);cards.push(card);
+  }
+  const b1=h("button","ics","Ajouter la semaine à l'agenda (.ics)");b1.id="ics-w";
+  const b2=h("button","ics ics2","Toute l'année dans l'agenda (.ics)");b2.id="ics-y";
+  const cal=calCard(who,wi);
+  if(!cards.length){out.append(h("div","empty",`${disp(who.n)} ne travaille pas cette semaine.`),cal,b2);return}
+  out.append(b1,...cards,cal,b2);
+}
+
+function calCard(who,wi){
+  const box=h("section","card");
+  box.append(h("span","lab","Un fichier par calendrier"));
+  const seg=h("div","seg");
+  for(const [v,t] of [["week","Semaine"],["range","Période"],["year","Année"]]){const b=h("button","scp"+(scope===v?" on":""),t);b.dataset.s=v;seg.append(b)}
+  box.append(seg);
+  if(scope==="range"){
+    const rr=h("div","wk");
+    const mkSel=which=>{
+      const s=document.createElement("select");
+      plan.weeks.forEach((w,i)=>{const o=document.createElement("option");o.value=i;const f=fr(w.d);o.textContent=`S${w.w} · ${f.d} ${f.m.slice(0,3)}.`;s.append(o)});
+      s.value=which==="A"?rA:rB;
+      s.onchange=()=>{if(which==="A")rA=+s.value;else rB=+s.value;render()};
+      return s;
+    };
+    rr.append(h("span","hint","De"),mkSel("A"),h("span","hint","à"),mkSel("B"));
+    box.append(rr);
+  }
+  const cnt={};
+  const w0=scope==="week"?wi:scope==="range"?Math.min(rA,rB):0,w1=scope==="week"?wi+1:scope==="range"?Math.max(rA,rB)+1:plan.weeks.length;
+  for(let a=w0;a<w1;a++)for(let k=0;k<7;k++){const r=shiftOf(who,a,k);if(r)cnt[r]=(cnt[r]||0)+1}
+  const keys=Object.keys(cnt).sort(),row=h("div","calrow");
+  if(!keys.length)row.append(h("div","none","Aucune vacation."));
+  for(const r of keys){const b=h("button","cal",`${vlabel(r)||r} ${r} · ${cnt[r]} j`);b.dataset.r=r;b.style.setProperty("--c",col(r));row.append(b)}
+  if(keys.length){const ab=h("button","cal","Un seul fichier · toutes vacations");ab.dataset.r="";ab.style.setProperty("--c","#64748b");row.append(ab)}
+  box.append(row,h("div","hint","Chaque fichier est à importer dans le calendrier du même nom."));
+  return box;
+}
+function setupUI(){
+  const sel=$("who");sel.textContent="";
+  plan.people.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=disp(p.n);sel.append(o)});
+  let g=prefWho?plan.people.findIndex(p=>sameP(p.n,prefWho)):-1;
+  if(g<0)g=plan.people.findIndex(p=>/GUILLO/i.test(p.n));
+  if(g>=0)sel.value=g;
+  const ws=$("wk");ws.textContent="";
+  plan.weeks.forEach((w,i)=>{
+    const a=fr(w.d),b=fr(addDays(w.d,6));
+    const o=document.createElement("option");o.value=i;
+    o.textContent=`S${w.w} · ${a.d} ${a.m.slice(0,3)}. → ${b.d} ${b.m.slice(0,3)}.`;ws.append(o);
+  });
+  const t=new Date(),today=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  let wi=plan.weeks.findIndex(w=>w.d<=today&&today<=addDays(w.d,6));
+  if(wi<0)wi=plan.weeks.findIndex(w=>w.d>today);
+  ws.value=wi<0?0:wi;
+  const used=new Set(plan.people.flatMap(p=>[...p.s].filter(c=>c!==".").map(c=>plan.ranges[c.charCodeAt(0)-48])));
+  const chips=$("chips");chips.textContent="";
+  const mk=(id,cls,val,label,checked,color)=>{
+    const l=h("label","chip"),inp=document.createElement("input");inp.type="checkbox";
+    if(id)inp.id=id;if(cls)inp.className=cls;if(val)inp.value=val;inp.checked=checked;
+    const s=h("span");if(color)s.style.setProperty("--c",color);
+    s.append(h("i"),document.createTextNode(label));l.append(inp,s);return l;
+  };
+  chips.append(mk("same","","same","Même vacation",true,null));
+  [...used].sort().forEach(r=>chips.append(mk("","ex",r,(vlabel(r)?vlabel(r)+" ":"")+r,true,col(r))));
+  $("opts").hidden=false;$("addl").hidden=false;
+  sel.onchange=()=>{savePref();render()};ws.onchange=render;chips.onchange=render;
+  $("prev").onclick=()=>{if(+ws.value>0){ws.value=+ws.value-1;render()}};
+  $("next").onclick=()=>{if(+ws.value<plan.weeks.length-1){ws.value=+ws.value+1;render()}};
+  render();
+}
+
+/* ---------- plannings enregistrés (sur cet appareil) ---------- */
+const KEY="cv-plans";
+function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}}
+function store(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(_){return false}}
+const keyOf=v=>"plan-"+String(v.year).replace(/[^\w-]/g,"");
+function savePlan(){const k=keyOf(plan),o=loadSaved();o[k]=plan;store(o);renderSaved()}
+function renderSaved(){
+  const o=loadSaved(),ks=Object.keys(o).sort(),el=$("saved");
+  el.textContent="";
+  if(!ks.length){el.hidden=true;return}
+  el.hidden=false;el.append(h("span","lab","Plannings enregistrés"));
+  for(const k of ks){
+    const r=h("div","row"),b=h("b","","Planning "+o[k].year);b.append(h("small","",o[k].weeks.length+" semaines"));
+    const go=h("button","go","Ouvrir");go.dataset.open=k;
+    const cl=h("button","","Fermer");cl.dataset.close=k;
+    const del=h("button","del","Supprimer");del.dataset.del=k;
+    r.append(b,go,cl,del);el.append(r);
+  }
+}
+$("saved").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const o=loadSaved();
+  if(b.dataset.close){plan=null;copies={};$("out").textContent="";$("opts").hidden=true;$("addl").hidden=true;$("msg").textContent="Planning fermé (toujours enregistré)."}
+  else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI()}
+  else if(b.dataset.del){delete o[b.dataset.del];store(o);renderSaved()}
+});
+
+/* ---------- export agenda : feuille de partage de l'iPhone si possible, sinon téléchargement ---------- */
+async function deliver(name,text){
+  const blob=new Blob([text],{type:"text/calendar"});
+  try{
+    const file=new File([blob],name,{type:"text/calendar"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}
+  }catch(e){if(e&&e.name==="AbortError")return false}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  return true;
+}
+async function saveIcs(btn,sc,only){
+  const old=btn.textContent;
+  const who=plan.people[+$("who").value],cur=+$("wk").value;
+  const esc=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Planning equipe//FR","CALSCALE:GREGORIAN"];
+  let n=0;
+  const [w0,w1]=sc==="week"?[cur,cur+1]:sc==="range"?[Math.min(rA,rB),Math.max(rA,rB)+1]:[0,plan.weeks.length];
+  for(let wi=w0;wi<w1;wi++)for(let k=0;k<7;k++){
+    const di=dayInfo(who,wi,k);if(!di||(only&&di.mine!==only))continue;
+    const d0=di.date.replace(/-/g,""),d1=addDays(di.date,1).replace(/-/g,"");
+    L.push("BEGIN:VEVENT","UID:equipe-"+d0+"@planning","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+d0,"DTEND;VALUE=DATE:"+d1,"SUMMARY:"+esc(vlabel(di.mine)||di.mine),"DESCRIPTION:"+esc(di.mine+"\n"+di.text),"TRANSP:TRANSPARENT","END:VEVENT");n++;
+  }
+  if(only)L.splice(4,0,"X-WR-CALNAME:"+esc(vlabel(only)||only));
+  L.push("END:VCALENDAR");
+  if(!n){btn.textContent="Rien à exporter";setTimeout(()=>btn.textContent=old,2500);return}
+  const sfx=only?(vlabel(only)?vlabel(only)+"-":"")+only:"equipe";
+  const pre=sc==="year"?plan.year:sc==="range"?"S"+plan.weeks[w0].w+"-S"+plan.weeks[w1-1].w:"S"+plan.weeks[cur].w;
+  const name=pre+"-"+sfx+".ics";
+  try{const ok=await deliver(name,L.join("\r\n"));btn.textContent=ok?"Fichier prêt ✓":"Annulé"}
+  catch(_){btn.textContent="Échec"}
+  setTimeout(()=>btn.textContent=old,2500);
+}
+$("out").addEventListener("click",async e=>{
+  const w=e.target.closest("#ics-w"),y=e.target.closest("#ics-y");
+  if(w){saveIcs(w,"week");return}if(y){saveIcs(y,"year");return}
+  const sc=e.target.closest(".scp");if(sc){scope=sc.dataset.s;if(scope==="range"){rA=rB=+$("wk").value}render();return}
+  const cl=e.target.closest(".cal");if(cl){saveIcs(cl,scope,cl.dataset.r);return}
+  const b=e.target.closest(".cp");if(!b)return;
+  const t=copies[b.dataset.k];let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+    try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(_){}
+  }
+  b.textContent=ok?"Copié ✓":"Échec";setTimeout(()=>b.textContent="Copier",1500);
+});
+
+/* ---------- chargement des fichiers (planning + chefs de chaîne) ---------- */
+function mergePlan(base,add){
+  const widx=add.weeks.map(w=>base.weeks.findIndex(b=>b.d===w.d));
+  if(widx.every(i=>i<0))throw new Error("semaines différentes du planning ouvert");
+  const rmap=add.ranges.map(r=>{let i=base.ranges.indexOf(r);if(i<0){base.ranges.push(r);i=base.ranges.length-1}return i});
+  for(const r in add.labels)if(!base.labels[r])base.labels[r]=add.labels[r];
+  const N=base.weeks.length*7;
+  for(const p of add.people){
+    let q=base.people.find(x=>sameP(x.n,p.n));
+    if(!q){q={n:p.n,t:p.t,s:".".repeat(N),c:".".repeat(N)};base.people.push(q)}
+    const s=[...q.s],c=[...(q.c||".".repeat(N))];
+    add.weeks.forEach((w,j)=>{
+      const i=widx[j];if(i<0)return;
+      for(let k=0;k<7;k++){
+        const ch=p.s[j*7+k];if(ch===undefined||ch===".")continue;
+        s[i*7+k]=String.fromCharCode(48+rmap[ch.charCodeAt(0)-48]);c[i*7+k]="C";
+      }
+    });
+    q.s=s.join("");q.c=c.join("");
+  }
+}
+const isCdcName=n=>/cdc|chef/i.test(n);
+async function loadBooks(files,merge){
+  $("msg").textContent="Lecture en cours…";
+  try{
+    if(typeof XLSX==="undefined")throw new Error("lecteur Excel non chargé (connexion nécessaire la première fois)");
+    const keepWho=plan&&plan.people[+$("who").value]?plan.people[+$("who").value].n:null;
+    const parsed=[];
+    for(const f of files){
+      const r=parseBook(await f.arrayBuffer());
+      if(!r.people.length||!r.weeks.length)throw new Error("planning non reconnu dans "+f.name);
+      parsed.push({f,r});
+    }
+    parsed.sort((a,b)=>(isCdcName(a.f.name)?1:0)-(isCdcName(b.f.name)?1:0));
+    let base,rest;
+    if(plan&&(merge||(parsed.every(p=>isCdcName(p.f.name))&&String(parsed[0].r.year)===String(plan.year)))){
+      base=JSON.parse(JSON.stringify(plan));rest=parsed;
+    }else{base=parsed[0].r;rest=parsed.slice(1)}
+    for(const {r} of rest)mergePlan(base,r);
+    plan=base;if(keepWho)prefWho=keepWho;
+    $("msg").textContent=`${plan.people.length} agents, ${plan.weeks.length} semaines. Planning ${plan.year} enregistré (${files.length} fichier${files.length>1?"s":""}).`;
+    setupUI();savePlan();
+  }catch(err){$("msg").textContent="Lecture impossible : "+err.message}
+}
+$("f").addEventListener("change",e=>{if(e.target.files.length)loadBooks([...e.target.files],false);e.target.value=""});
+$("f2").addEventListener("change",e=>{if(e.target.files.length)loadBooks([...e.target.files],true);e.target.value=""});
+renderSaved();
+</script>
+</body>
+</html>
