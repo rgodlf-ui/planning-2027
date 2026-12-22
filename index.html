@@ -215,11 +215,11 @@ function dayInfo(who,wi,k){
   for(const p of plan.people){
     if(p===who)continue;
     const s=shiftOf(p,wi,k);
-    if(s&&extra.has(s))(groups[s]??=[]).push({n:disp(p.n),c:!!(p.c&&p.c.includes("C"))});
+    if(s&&extra.has(s))(groups[s]??=[]).push({n:disp(p.n),c:!!(p.c&&p.c[wi*7+k]==="C")});
   }
   const keys=Object.keys(groups).sort();
   const dg={};for(const x of keys)dg[x]=groups[x];
-  (dg[mine]??=[]).unshift({n:disp(who.n),c:!!(who.c&&who.c.includes("C")),me:true});
+  (dg[mine]??=[]).unshift({n:disp(who.n),c:!!(who.c&&who.c[wi*7+k]==="C"),me:true});
   const dkeys=Object.keys(dg).sort();
   const date=addDays(plan.weeks[wi].d,k);
   const text=keys.length?keys.map(x=>x+" : "+groups[x].map(o=>o.n+(o.c?" (CDC)":"")).join(", ")).join("\n"):"Personne";
@@ -292,7 +292,7 @@ function calCard(who,wi){
 }
 function setupUI(){
   const sel=$("who");sel.textContent="";
-  plan.people.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=disp(p.n)+(p.c&&p.c.includes("C")?" · CDC":"");sel.append(o)});
+  plan.people.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=disp(p.n)+(p.c&&p.s.length&&[...p.s].every((ch,i)=>ch=="."||p.c[i]==="C")&&p.c.includes("C")?" · CDC":"");sel.append(o)});
   let g=prefWho?plan.people.findIndex(p=>sameP(p.n,prefWho)):-1;
   if(g<0)g=plan.people.findIndex(p=>/GUILLO/i.test(p.n));
   if(g>=0)sel.value=g;
