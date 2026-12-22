@@ -1,6 +1,6 @@
 {
-  "name": "Planning 2027 · Équipe",
-  "short_name": "Planning 2027",
+  "name": "Planning prévisionnel CDE",
+  "short_name": "Planning CDE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
