@@ -112,6 +112,12 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
 @media (prefers-color-scheme:dark){.tabs button.on{color:#0e1117}}
 .panel[hidden]{display:none}
+.whoh{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:var(--sh)}
+.whoh:empty{display:none}
+.whoh i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(255,255,255,.22)}
+.whoh b{display:block;font-size:1.25rem;letter-spacing:-.01em;line-height:1.2}
+.whoh small{opacity:.85;font-size:.85rem}
+@media (prefers-color-scheme:dark){.whoh{color:#0e1117}.whoh i{background:rgba(0,0,0,.18)}}
 .load{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;box-shadow:var(--sh)}
 @media (prefers-color-scheme:dark){.load{color:#0e1117}}
 .load input{display:none}.load svg{width:20px;height:20px}
@@ -137,6 +143,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="card" id="vac" hidden><span class="lab">Vacations à afficher</span><div class="chips" id="chips"></div></section>
 </section>
 <section class="panel" id="p-p" hidden>
+<div class="whoh" id="whoh"></div>
 <section class="card" id="opts" hidden>
   <span class="lab">Personne</span>
   <select id="who" aria-label="Personne"></select>
@@ -253,6 +260,7 @@ function dayInfo(who,wi,k){
   return {mine,groups,keys,dg,dkeys,date,text};
 }
 
+function setWho(n,sub){const e=$("whoh");e.textContent="";const d=h("div");d.append(h("b","",n),h("small","",sub));e.append(h("i","",initials(n)),d)}
 let curTab="f";
 function updateBar(){$("wbar").hidden=!(plan&&curTab==="p")}
 function showTab(n){curTab=n;for(const x of ["f","p","a"])$("p-"+x).hidden=x!==n;for(const b of $("tabs").children)b.classList.toggle("on",b.dataset.t===n);updateBar();window.scrollTo(0,0)}
@@ -264,6 +272,7 @@ function render(){
   syncBar();
   const who=plan.people[+$("who").value];if(!who)return;
   const wi=+$("wk").value,cards=[];
+  setWho(disp(who.n),$("wk").options[$("wk").selectedIndex].textContent);
   for(let k=0;k<7;k++){
     const di=dayInfo(who,wi,k);if(!di)continue;
     const f=fr(di.date);
@@ -386,7 +395,7 @@ function renderSaved(){
 $("saved").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const o=loadSaved();
-  if(b.dataset.close){plan=null;copies={};$("out").textContent="";$("opts").hidden=true;$("vac").hidden=true;$("addl").hidden=true;$("ag").textContent="";updateBar();$("msg").textContent="Planning fermé (toujours enregistré)."}
+  if(b.dataset.close){plan=null;copies={};$("out").textContent="";$("opts").hidden=true;$("vac").hidden=true;$("addl").hidden=true;$("ag").textContent="";$("whoh").textContent="";updateBar();$("msg").textContent="Planning fermé (toujours enregistré)."}
   else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI();showTab("p")}
   else if(b.dataset.del){delete o[b.dataset.del];store(o);renderSaved()}
 });
