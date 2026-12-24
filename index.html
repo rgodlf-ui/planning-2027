@@ -150,7 +150,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .load{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;box-shadow:var(--sh)}
 @media (prefers-color-scheme:dark){.load{color:#0e1117}}
 .load input{display:none}.load svg{width:20px;height:20px}
-#out:empty::before,#ag:empty::before{content:"Charge d'abord un planning (onglet Fichiers).";display:block;margin-top:14px;padding:22px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--bd);border-radius:18px}
+#out:empty::before,#ag:empty::before{content:"Charge d'abord un planning (onglet Réglages).";display:block;margin-top:14px;padding:22px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--bd);border-radius:18px}
 </style>
 </head>
 <body>
@@ -169,10 +169,6 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div id="msg">Choisis le fichier Excel du planning pour commencer. Tu peux ensuite ajouter le planning des chefs de chaîne (CDC).</div>
 <label class="add" id="addl" hidden><span>+ Ajouter le planning des chefs de chaîne (CDC)</span><input type="file" id="f2" multiple accept=".xlsm,.xlsx,.xls,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
 <section class="card" id="saved" hidden></section>
-<section class="card" id="vac" hidden><span class="lab">Vacations à afficher</span><div class="chips" id="chips"></div></section>
-</section>
-<section class="panel" id="p-p" hidden>
-<div class="whoh" id="whoh"></div>
 <section class="card" id="opts" hidden>
   <span class="lab">Personne</span>
   <select id="who" aria-label="Personne"></select>
@@ -182,6 +178,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <button class="nav" id="next" aria-label="Semaine suivante">›</button>
   </div>
 </section>
+<section class="card" id="vac" hidden><span class="lab">Vacations à afficher</span><div class="chips" id="chips"></div></section>
+</section>
+<section class="panel" id="p-p" hidden>
+<div class="whoh" id="whoh"></div>
 <main id="out"></main>
 </section>
 <section class="panel" id="p-m" hidden><div class="whoh" id="whoh2"></div><section class="mo" id="mo"></section></section>
@@ -301,7 +301,7 @@ function isoToday(){const t=new Date();return t.getFullYear()+"-"+String(t.getMo
 function renderMonth(){
   const root=$("mo");root.textContent="";
   const D=monthData(),ks=Object.keys(D.m).sort();
-  if(!ks.length){$("whoh2").textContent="";root.append(h("div","hint","Charge un planning dans l'onglet Fichiers pour voir le calendrier du mois."));return}
+  if(!ks.length){$("whoh2").textContent="";root.append(h("div","hint","Charge un planning dans l'onglet Réglages pour voir le calendrier du mois."));return}
   setWho(D.name,"Vacations du mois","whoh2");
   const lo=ks[0].slice(0,7),hi=ks[ks.length-1].slice(0,7);
   let cur=mY==null?"":mY+"-"+String(mM+1).padStart(2,"0");
@@ -358,7 +358,7 @@ function tile(n,l,c){const t=h("div","stt");t.style.setProperty("--c",c);t.appen
 function renderStats(){
   const root=$("st");root.textContent="";
   const who=plan&&plan.people[+$("who").value];
-  if(!who){$("whoh3").textContent="";root.append(h("div","hint","Charge le planning dans l'onglet Fichiers pour voir ton bilan de l'année."));return}
+  if(!who){$("whoh3").textContent="";root.append(h("div","hint","Charge le planning dans l'onglet Réglages pour voir ton bilan de l'année."));return}
   const years=[...new Set(plan.weeks.flatMap(w=>[w.d.slice(0,4),addDays(w.d,6).slice(0,4)]))].sort();
   if(!years.includes(sY))sY=years.includes(String(plan.year))?String(plan.year):years[years.length-1];
   setWho(disp(who.n),"Bilan "+sY,"whoh3");
@@ -382,7 +382,7 @@ function renderStats(){
   const ag=h("div","stg");
   for(const t of [...ABSORD.filter(x=>A[x]),...Object.keys(A).filter(x=>!ABSORD.includes(x)).sort()])ag.append(tile(A[t],t,"#64748b"));
   root.append(ag);
-  if(!hasA)root.append(h("div","hint","Recharge le fichier Excel (onglet Fichiers) pour compter congés, RC, RH, maladie…"));
+  if(!hasA)root.append(h("div","hint","Recharge le fichier Excel (onglet Réglages) pour compter congés, RC, RH, maladie…"));
   else if(!Object.keys(A).length)ag.append(h("div","hint","Aucune absence notée cette année."));
   root.append(h("div","stl","Vacations par mois"));
   const mg=h("div","stm");
@@ -393,7 +393,7 @@ $("st").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.sy)retu
 let curTab="f";
 function updateBar(){$("wbar").hidden=!(plan&&curTab==="p")}
 function showTab(n){curTab=n;if(n==="m")renderMonth();if(n==="s")renderStats();for(const x of ["f","p","m","s","a"])$("p-"+x).hidden=x!==n;for(const b of $("tabs").children)b.classList.toggle("on",b.dataset.t===n);updateBar();window.scrollTo(0,0)}
-(function(){const t=$("tabs");[["f","Fichiers"],["p","Planning"],["m","Mois"],["s","Bilan"],["a","Agenda"]].forEach(([k,l])=>{const b=h("button","",l);b.dataset.t=k;b.onclick=()=>showTab(k);t.append(b)})})();
+(function(){const t=$("tabs");[["f","Réglages"],["p","Planning"],["m","Mois"],["s","Bilan"],["a","Agenda"]].forEach(([k,l])=>{const b=h("button","",l);b.dataset.t=k;b.onclick=()=>showTab(k);t.append(b)})})();
 function syncBar(){const ws=$("wk"),o=ws.options[ws.selectedIndex];$("wtxt").textContent=o?o.textContent:"";$("wk2").value=ws.value}
 function render(){
   const out=$("out");out.textContent="";copies={};
