@@ -507,7 +507,7 @@ const KEY="cv-plans";
 function loadSaved(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return {}}}
 function store(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(_){return false}}
 const keyOf=v=>"plan-"+String(v.year).replace(/[^\w-]/g,"");
-function savePlan(){const k=keyOf(plan),o=loadSaved();o[k]=plan;store(o);renderSaved()}
+function savePlan(){const k=keyOf(plan),o=loadSaved();o[k]=plan;store(o);try{localStorage.setItem("cv2-last",k)}catch(_){}renderSaved()}
 function renderSaved(){
   const o=loadSaved(),ks=Object.keys(o).sort(),el=$("saved");
   el.textContent="";
@@ -525,7 +525,7 @@ $("saved").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const o=loadSaved();
   if(b.dataset.close){plan=null;copies={};$("out").textContent="";$("opts").hidden=true;$("vac").hidden=true;$("addl").hidden=true;$("ag").textContent="";$("whoh").textContent="";updateBar();$("msg").textContent="Planning fermé (toujours enregistré)."}
-  else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI();showTab("p")}
+  else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];try{localStorage.setItem("cv2-last",b.dataset.open)}catch(_){}$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI();showTab("p")}
   else if(b.dataset.del){delete o[b.dataset.del];store(o);renderSaved()}
 });
 
@@ -627,6 +627,7 @@ async function loadBooks(files,merge){
 $("f").addEventListener("change",e=>{if(e.target.files.length)loadBooks([...e.target.files],false);e.target.value=""});
 $("f2").addEventListener("change",e=>{if(e.target.files.length)loadBooks([...e.target.files],true);e.target.value=""});
 showTab("f");renderSaved();
+(function(){try{const o=loadSaved(),ks=Object.keys(o).sort();let k=localStorage.getItem("cv2-last");if(!o[k])k=ks[ks.length-1];if(k&&o[k]){plan=o[k];$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI()}}catch(_){}})();
 </script>
 </body>
 </html>
