@@ -435,7 +435,7 @@ function render(){
   const b2=h("button","ics ics2","Toute l'année dans l'agenda (.ics)");b2.id="ics-y";
   const cal=calCard(who,wi);
   const wt=h("div","hint",`Pour ${disp(who.n)} · semaine S${plan.weeks[wi].w}`);
-  if(!Object.keys(copies).length){if(cards.length)out.append(...cards);else out.append(h("div","empty",`${disp(who.n)} ne travaille pas cette semaine.`+(who.a&&plan.abs?"":" Pour voir congés, RC, etc., recharge ton fichier Excel dans Réglages.")));ag.append(wt,cal,b2);return}
+  if(!Object.keys(copies).length){if(cards.length)out.append(...cards);else out.append(h("div","empty",`${disp(who.n)} : aucune vacation ni absence saisie dans le planning pour cette semaine.`+(who.a&&plan.abs?"":" Pour voir congés, RC, etc., recharge ton fichier Excel dans Réglages.")));ag.append(wt,cal,b2);return}
   out.append(...cards);ag.append(wt,b1,cal,b2);
 }
 
