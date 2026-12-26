@@ -366,11 +366,11 @@ function renderStats(){
   const years=[...new Set(plan.weeks.flatMap(w=>[w.d.slice(0,4),addDays(w.d,6).slice(0,4)]))].sort();
   if(!years.includes(sY))sY=years.includes(String(plan.year))?String(plan.year):years[years.length-1];
   setWho(disp(who.n),"Bilan "+sY,"whoh3");
-  const V={},A={},M=Array(12).fill(0),hasA=!!(who.a&&plan.abs);let nv=0,we=0,hrs=0;
+  const V={},RG={},A={},M=Array(12).fill(0),hasA=!!(who.a&&plan.abs);let nv=0,we=0,hrs=0;
   plan.weeks.forEach((w,wi)=>{for(let k=0;k<7;k++){
     const dt=addDays(w.d,k);if(dt.slice(0,4)!==sY)continue;
     const r=shiftOf(who,wi,k);
-    if(r){const t=shortOf(r);V[t]=(V[t]||0)+1;nv++;if(k>=5)we++;M[+dt.slice(5,7)-1]++;hrs+=((+r.slice(6,8))-(+r.slice(0,2))+24)%24||24}
+    if(r){const t=(who.c&&who.c[wi*7+k]==="C")?"CDC":(vlabel(r)||shortOf(r));RG[t]=RG[t]||r;V[t]=(V[t]||0)+1;nv++;if(k>=5)we++;M[+dt.slice(5,7)-1]++;hrs+=((+r.slice(6,8))-(+r.slice(0,2))+24)%24||24}
     else if(hasA){const ch=who.a[wi*7+k];if(ch&&ch!=="."){const l=plan.abs[ch.charCodeAt(0)-48];if(l)A[l]=(A[l]||0)+1}}
   }});
   if(years.length>1){const hd=h("div","mh"),pv=h("button","","‹"),nx=h("button","","›");
@@ -380,9 +380,9 @@ function renderStats(){
   const big=h("div","st-big");big.append(h("b","",String(nv)),h("span","","vacations en "+sY+" · "+we+" en week-end · "+hrs+" h"));
   root.append(big,h("div","stl","Vacations"));
   const g=h("div","stg");
-  for(const t of [...VORD.filter(x=>V[x]),...Object.keys(V).filter(x=>!VORD.includes(x)).sort()])g.append(tile(V[t],t,col(VCOD[t]||t)));
+  for(const t of [...VORD.filter(x=>V[x]),...Object.keys(V).filter(x=>!VORD.includes(x)).sort()])g.append(tile(V[t],t,col(t==="CDC"?"14":(RG[t]||VCOD[t]||t))));
   if(!nv)g.append(h("div","hint","Aucune vacation cette année."));
-  root.append(g,h("div","stl","Absences et congés"));
+  root.append(g,h("div","stl","Absences et congés · "+Object.values(A).reduce((a,b)=>a+b,0)+" j"));
   const ag=h("div","stg");
   for(const t of [...ABSORD.filter(x=>A[x]),...Object.keys(A).filter(x=>!ABSORD.includes(x)).sort()])ag.append(tile(A[t],t,"#64748b"));
   root.append(ag);
@@ -529,7 +529,7 @@ $("saved").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const o=loadSaved();
   if(b.dataset.close){plan=null;copies={};$("out").textContent="";$("opts").hidden=true;$("vac").hidden=true;$("addl").hidden=true;$("ag").textContent="";$("whoh").textContent="";updateBar();$("msg").textContent="Planning fermé (toujours enregistré)."}
-  else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];try{localStorage.setItem("cv2-last",b.dataset.open)}catch(_){}$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI();showTab("p")}
+  else if(b.dataset.open&&o[b.dataset.open]){plan=o[b.dataset.open];try{localStorage.setItem("cv2-last",b.dataset.open)}catch(_){}$("msg").textContent="Planning "+plan.year+" ouvert.";setupUI();showTab("m")}
   else if(b.dataset.del){delete o[b.dataset.del];store(o);renderSaved()}
 });
 
@@ -625,7 +625,7 @@ async function loadBooks(files,merge){
     for(const {r} of rest)mergePlan(base,r);
     plan=base;if(keepWho)prefWho=keepWho;
     $("msg").textContent=`${plan.people.length} agents, ${plan.weeks.length} semaines. Planning ${plan.year} enregistré (${files.length} fichier${files.length>1?"s":""}).`;
-    setupUI();savePlan();showTab("p");
+    setupUI();savePlan();showTab("m");
   }catch(err){$("msg").textContent="Lecture impossible : "+err.message}
 }
 $("f").addEventListener("change",e=>{if(e.target.files.length)loadBooks([...e.target.files],false);e.target.value=""});
