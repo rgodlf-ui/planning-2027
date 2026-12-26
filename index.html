@@ -371,7 +371,7 @@ function renderStats(){
     const dt=addDays(w.d,k);if(dt.slice(0,4)!==sY)continue;
     const r=shiftOf(who,wi,k);
     if(r){const t=(who.c&&who.c[wi*7+k]==="C")?"CDC":(vlabel(r)||shortOf(r));RG[t]=RG[t]||r;V[t]=(V[t]||0)+1;nv++;if(k>=5)we++;M[+dt.slice(5,7)-1]++;hrs+=((+r.slice(6,8))-(+r.slice(0,2))+24)%24||24}
-    else if(hasA){const ch=who.a[wi*7+k];if(ch&&ch!=="."){const l=plan.abs[ch.charCodeAt(0)-48];if(l)A[l]=(A[l]||0)+1}}
+    else if(hasA){const ch=who.a[wi*7+k];if(ch&&ch!=="."){const l=plan.abs[ch.charCodeAt(0)-48];if(l&&!/^(RH|JNT)$/i.test(l))A[l]=(A[l]||0)+1}}
   }});
   if(years.length>1){const hd=h("div","mh"),pv=h("button","","‹"),nx=h("button","","›");
     pv.disabled=sY<=years[0];nx.disabled=sY>=years[years.length-1];pv.dataset.sy="-1";nx.dataset.sy="1";
